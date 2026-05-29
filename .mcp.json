@@ -1,0 +1,12 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "wsl.exe",
+            "args": [
+                "/home/usrjunior/.config/herd-lite/bin/php",
+                "/home/usrjunior/Documents/estudos/laravel/op-tcg-fight-api/artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}
