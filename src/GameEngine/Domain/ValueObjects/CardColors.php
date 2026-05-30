@@ -1,9 +1,8 @@
 <?php
 
-namespace OnePiece\GameEngine\Domain\ValueObjects;
+namespace OnePieceTCG\GameEngine\Domain\ValueObjects;
 
 use InvalidArgumentException;
-use OnePiece\GameEngine\Domain\ValueObjects\CardColor;
 
 final class CardColors
 {
@@ -13,7 +12,7 @@ final class CardColors
     private array $elements;
 
     /**
-     * @param CardColor[] $colors
+     * @param  CardColor[]  $colors
      */
     public function __construct(array $colors)
     {
@@ -43,7 +42,7 @@ final class CardColors
         }
 
         foreach ($this->elements as $color) {
-            if (!$other->contains($color)) {
+            if (! $other->contains($color)) {
                 return false;
             }
         }
@@ -59,17 +58,17 @@ final class CardColors
         $count = count($colors);
 
         if ($count < 1 || $count > 2) {
-            throw new InvalidArgumentException("Uma carta no One Piece TCG deve ter exatamente 1 ou 2 cores.");
+            throw new InvalidArgumentException('Uma carta no One Piece TCG deve ter exatamente 1 ou 2 cores.');
         }
 
         foreach ($colors as $color) {
-            if (!$color instanceof CardColor) {
-                throw new InvalidArgumentException("A coleção de cores deve conter apenas instâncias válidas de CardColor.");
+            if (! $color instanceof CardColor) {
+                throw new InvalidArgumentException('A coleção de cores deve conter apenas instâncias válidas de CardColor.');
             }
         }
 
         if ($count === 2 && $colors[0] == $colors[1]) {
-            throw new InvalidArgumentException("Uma carta não pode ter cores duplicadas.");
+            throw new InvalidArgumentException('Uma carta não pode ter cores duplicadas.');
         }
     }
 }

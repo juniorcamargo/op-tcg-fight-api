@@ -1,17 +1,20 @@
 <?php
 
-namespace OnePieceTCG\Domain\Entities\Cards;
+namespace OnePieceTCG\GameEngine\Domain\Entities\Tokens;
 
 use Illuminate\Support\Str;
-use OnePieceTCG\Domain\ValueObjects\CardStatus;
+use OnePieceTCG\GameEngine\Domain\ValueObjects\CardSnapshot;
+use OnePieceTCG\GameEngine\Domain\ValueObjects\CardStatus;
 
-abstract class GameEntity
+abstract class GameToken
 {
     protected string $id;
+
     protected CardStatus $status;
+
     protected array $temporaryEffects = [];
 
-    public function __construct()
+    public function __construct(protected readonly CardSnapshot $snapshot)
     {
         $this->id = Str::uuid()->toString();
         $this->status = CardStatus::ACTIVE;
@@ -27,6 +30,16 @@ abstract class GameEntity
         return $this->status;
     }
 
+    public function getSnapshot(): CardSnapshot
+    {
+        return $this->snapshot;
+    }
+
+    public function canAttack(): bool
+    {
+        return $this->status->isActive();
+    }
+
     public function rest(): void
     {
         $this->status = CardStatus::RESTED;
@@ -36,4 +49,6 @@ abstract class GameEntity
     {
         $this->status = CardStatus::ACTIVE;
     }
+
+    abstract public function canBeTargeted(): bool;
 }

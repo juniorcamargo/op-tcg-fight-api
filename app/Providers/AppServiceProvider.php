@@ -2,23 +2,19 @@
 
 namespace App\Providers;
 
+use App\Adapters\InMemoryCardDefinitionProvider;
+use App\Adapters\InMemoryMatchRepository;
 use Illuminate\Support\ServiceProvider;
+use OnePieceTCG\GameEngine\Application\Ports\MatchRepository;
+use OnePieceTCG\GameEngine\Domain\Ports\CardDefinitionProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
-        //
+        $this->app->bind(CardDefinitionProvider::class, InMemoryCardDefinitionProvider::class);
+        $this->app->singleton(MatchRepository::class, InMemoryMatchRepository::class);
     }
 
-    /**
-     * Bootstrap any application services.
-     */
-    public function boot(): void
-    {
-        //
-    }
+    public function boot(): void {}
 }

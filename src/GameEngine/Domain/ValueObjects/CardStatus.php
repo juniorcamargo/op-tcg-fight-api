@@ -1,6 +1,6 @@
 <?php
 
-namespace OnePieceTCG\Domain\ValueObjects;
+namespace OnePieceTCG\GameEngine\Domain\ValueObjects;
 
 enum CardStatus: string
 {

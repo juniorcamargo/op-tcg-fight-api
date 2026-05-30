@@ -1,6 +1,6 @@
 <?php
 
-namespace OnePiece\GameEngine\Domain\ValueObjects;
+namespace OnePieceTCG\GameEngine\Domain\ValueObjects;
 
 enum CardColor: string
 {
